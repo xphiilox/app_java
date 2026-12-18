@@ -1,0 +1,6 @@
+<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="2.5">
+ <servlet><servlet-name>yzr</servlet-name><servlet-class>yzr.Yzr</servlet-class></servlet>
+ <servlet-mapping><servlet-name>yzr</servlet-name><url-pattern>/yzr</url-pattern></servlet-mapping>
+ <session-config><session-timeout>20</session-timeout></session-config>
+ <welcome-file-list><welcome-file>yzr</welcome-file></welcome-file-list>
+</web-app>

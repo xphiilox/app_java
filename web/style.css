@@ -1,0 +1,14 @@
+body{background:#d6dce4;color:#182d48;font:14px "MS PGothic",sans-serif}
+#frame{width:1040px;margin:15px auto;background:white;border:2px outset #eef}
+h1{margin:0;background:#143764;color:white;padding:8px;font-size:18px}
+b{font:italic bold 30px Arial;color:#ffdf71;padding:0 14px}
+.company,footer,.bar{padding:6px;background:#e0eafa;font-size:13px}
+main{padding:12px;min-height:420px}.bar,footer{text-align:right}
+.bar form{display:inline}#nav{line-height:32px;margin-top:6px}
+#nav a,button{background:#e3e6eb;border:2px outset #eef;padding:4px 10px;white-space:nowrap;color:#103867;text-decoration:none;cursor:pointer}
+#nav .on,#nav a:hover,button:hover{background:#315689;color:white}
+h2{font-size:16px;background:#d9e6ed;padding:5px;border-left:7px solid #14736e}
+form{margin:10px 0}input,select,textarea{background:#fffde0;border:1px inset #999;padding:4px}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #92a2ba;padding:4px}
+th{background:#355681;color:white}tr:nth-child(odd){background:#edf4ff}tr:hover{background:#fff7bf}
+p{color:#006252}summary{cursor:pointer}
