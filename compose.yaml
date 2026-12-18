@@ -1,3 +1,4 @@
+name: yuzarock
 services:
   yzr:
     platform: linux/amd64
