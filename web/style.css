@@ -12,3 +12,22 @@ form{margin:10px 0}input,select,textarea{background:#fffde0;border:1px inset #99
 table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #92a2ba;padding:4px}
 th{background:#355681;color:white}tr:nth-child(odd){background:#edf4ff}tr:hover{background:#fff7bf}
 p{color:#006252}summary{cursor:pointer}
+/* 90年代の社内イントラネット風 */
+body{background-color:teal;background-image:repeating-linear-gradient(45deg,#006969 0 1px,transparent 1px 8px),repeating-linear-gradient(-45deg,#009494 0 1px,transparent 1px 8px);color:black;font:15px "MS PGothic",monospace}
+#frame{background:silver;border:4px outset #eee;padding:3px;box-shadow:6px 6px #004040}
+h1{background:linear-gradient(90deg,navy,#0082bd);color:yellow;font:bold 23px "MS Mincho",serif;text-shadow:2px 2px black;text-align:center}
+b{font:italic 900 36px "Times New Roman";color:cyan;text-shadow:2px 2px blue,4px 4px magenta}
+.company,footer,.bar{background:silver;border:2px inset white;text-align:center;font-weight:bold}
+.bar{text-align:right}
+main{background:#ffffde;border:3px inset white;min-height:360px}
+h2{background:navy;color:white;border:3px outset silver;text-align:center;letter-spacing:3px}
+h2:before,h2:after{content:" ★彡 ";color:yellow}
+#nav{text-align:center;background:silver;border:2px inset white;padding:5px}
+#nav a,button{background:silver;border:3px outset #eee;color:black;font-weight:bold}
+#nav a{color:blue;text-decoration:underline}
+#nav .on,button:active{border-style:inset;background:#eee;color:purple}
+input,select,textarea{background:white;border:2px inset silver}
+th{background:navy;color:yellow}table{border:3px outset silver;border-collapse:separate;border-spacing:2px;background:silver}
+td{background:white;border:1px inset silver}tr:nth-child(odd) td{background:#cff}tr:hover td{background:#ff9}
+main>h2:first-child+form{text-align:center;margin:55px auto;background:silver;border:4px outset white;width:590px;padding:24px 8px}
+footer{color:navy;font-family:"Courier New",monospace}
