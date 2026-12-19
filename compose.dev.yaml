@@ -1,0 +1,9 @@
+services:
+  yzr:
+    command: ["sh", "/workspace/yzr/dev/run.sh"]
+    volumes:
+      - ./src:/workspace/yzr/src:ro
+      - ./web:/workspace/yzr/web:ro
+      - ./dev:/workspace/yzr/dev:ro
+    ports:
+      - "127.0.0.1:5005:5005"

@@ -21,9 +21,14 @@ if ! docker info >/dev/null 2>&1; then
 fi
 echo 'ユウザロックをビルドしています。初回はダウンロードに数分かかります。'
 docker compose up --build -d
+if [ "${YZR_DEV:-}" = 1 ]; then
+    mkdir -p target/tomcat
+    docker compose exec -T yzr cat /tom/lib/servlet-api.jar > target/tomcat/servlet-api.jar
+    echo "VS Code: YZR | Tomcat に接続 (127.0.0.1:5005)"
+fi
 echo 'ログイン画面の準備中です…'
 n=0
-until curl --noproxy '*' -fs --max-time 4 "$url" | grep -q '利用者認証'; do
+until curl --noproxy '*' -fs --max-time 4 "$url" | grep -q 'name=csrf'; do
     n=$((n+1))
     if [ "$n" -ge 120 ] || [ -z "$(docker compose ps --status running -q yzr)" ]; then
         echo 'ログイン画面が応答しません。直近のログを表示します。' >&2

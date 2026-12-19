@@ -21,3 +21,12 @@ PASS deferred sharing, audit, permissions and logout
 - 在庫共有後の入庫と他拠点照会の差、閲覧者の登録、操作ログ、閲覧者の管理・承認拒否、ログアウトを確認。
 
 Apple Silicon 実機、ブラウザーの表示・JavaScript 操作、全マスターの全入力パターン、同時負荷、長期運用、セキュリティ監査は未検証。HTTP テストはブラウザーの確認ダイアログを経由しない。
+
+## VS Code 開発モードの検証
+
+既存コンテナにテスト用のソースコピーと別の Tomcat を用意し、開発用 run.sh の起動末尾をテスト用に変更。既存 DB を再起動せず、HTTP ポートはコンテナ内部の 18080 を使用した。Compose 設定は config で検証。
+
+- main.jsp の変更は約1秒、Yzr.java は約4秒で HTTP 応答に反映（今回の計測例）。CSS・JavaScript の変更も取得できた。
+- Java のコンパイル失敗時に旧クラスで応答し、修正後に再読み込みできた。
+- JDK 6 の jdb から JDWP に接続し、Yzr.service の218行目で停止、引数・スタックを確認後に再開した。
+- クラウド側のディスク容量制限により、新イメージを使った Compose の再作成は未検証。Mac のファイル共有、VS Code の Java 拡張での接続、Chrome でのステップ実行も未検証。

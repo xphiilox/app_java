@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "YZR | Tomcat に接続",
+      "request": "attach",
+      "hostName": "127.0.0.1",
+      "port": 5005,
+      "sourcePaths": ["${workspaceFolder}/src"],
+      "timeout": 15000
+    },
+    {
+      "type": "chrome",
+      "name": "YZR | ブラウザーで JavaScript をデバッグ",
+      "request": "launch",
+      "url": "http://127.0.0.1:8080/yzr",
+      "webRoot": "${workspaceFolder}/web"
+    }
+  ]
+}

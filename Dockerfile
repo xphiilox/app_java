@@ -8,6 +8,6 @@ RUN --mount=from=base,source=/tmp,target=/tmp mkdir /jdk /tom /mysql && tar xf /
 ENV JAVA_HOME=/jdk
 RUN chmod 644 /tom/lib/*.jar && mkdir /data && chown 10001 /data /tom/logs /tom/work /tom/temp
 COPY --chmod=644 db/init.sql start.sh /
-RUN --mount=type=bind,target=/project chmod -R a+rX /tom/conf && cp -r /project/web/. /tom/webapps/ROOT/ && chmod -R a+rX /tom/webapps/ROOT && mkdir -p /tom/webapps/ROOT/WEB-INF/classes && /jdk/bin/javac -encoding UTF-8 -cp '/tom/lib/*' -d /tom/webapps/ROOT/WEB-INF/classes /project/src/*.java
+RUN --mount=type=bind,target=/project chmod -R a+rX /tom/conf && cp -r /project/web/. /tom/webapps/ROOT/ && chmod -R a+rX /tom/webapps/ROOT && mkdir -p /tom/webapps/ROOT/WEB-INF/classes && /jdk/bin/javac -encoding UTF-8 -cp '/tom/lib/*' -d /tom/webapps/ROOT/WEB-INF/classes /project/src/yzr/*.java
 USER 10001
 CMD ["sh","/start.sh"]
