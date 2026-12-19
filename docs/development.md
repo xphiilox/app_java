@@ -17,7 +17,7 @@ cd ~/dev/app_java && git pull --ff-only && ./YZR-Dev.command
 3. 2秒ほど待ちブラウザーで ⌘R。ログインしなくてもフッターの変化が分かる。反映が遅い場合は数秒待ち、⌘Shift+R。
 4. ⌘Z で元に戻してもう一度保存する。
 
-次は `<main>` の直前に次の行を追加する。更新するたびに Tomcat がリクエストを処理した時刻が変わる。表示時刻はコンテナのタイムゾーン。
+次は `<main>` の直前に次の行を追加する。更新するたびに Jetty がリクエストを処理した時刻が変わる。表示時刻はコンテナのタイムゾーン。
 
 ```jsp
 <p>サーバー時刻：<%= new java.util.Date() %></p>
@@ -27,20 +27,22 @@ cd ~/dev/app_java && git pull --ff-only && ./YZR-Dev.command
 
 ## 3. Java も変えてみる
 
-`src/yzr/Yzr.java` で「利用者認証」を検索し「購買部ログイン」に変えて保存する。コンテナ内の Java 6 がデバッグ情報付きでコンパイルし、Tomcat が Web アプリを再読み込みする。数秒待ってログイン画面を更新する。必要ならログアウトする。再読み込みでセッションが失われることがある。
+対象は src/yzr のアプリケーションコード。server/JettyMain.java はサーバー起動処理のため、変更した場合は YZR-Dev.command を再実行する。
+
+`src/yzr/Yzr.java` で「利用者認証」を検索し「購買部ログイン」に変えて保存する。コンテナ内の Java 6 がデバッグ情報付きでコンパイルし、Jetty が Web アプリを再読み込みする。数秒待ってログイン画面を更新する。必要ならログアウトする。再読み込みでセッションが失われることがある。
 
 ```sh
 cd ~/dev/app_java
 docker compose logs --tail 40 -f yzr
 ```
 
-`Java compilation OK` の後に Tomcat の再読み込みを待つ。コンパイル失敗時は直前のクラスが動き続ける。エラー箇所を直して保存する。ログ追跡の終了は Ctrl+C。JSP の構文エラーはページを開いたときに検出される。Java ファイルやクラスの削除・改名時は開発モードを再起動する。初期データ生成は初期化済み DB では再実行されない。
+`Java compilation OK` の後に Jetty の再読み込みを待つ。コンパイル失敗時は直前のクラスが動き続ける。エラー箇所を直して保存する。ログ追跡の終了は Ctrl+C。JSP の構文エラーはページを開いたときに検出される。Java ファイルやクラスの削除・改名時は開発モードを再起動する。初期データ生成は初期化済み DB では再実行されない。
 
 ## 4. ブレークポイントで止める
 
-1. VS Code の拡張機能で推奨の **Language Support for Java by Red Hat** と **Debugger for Java** をインストールする。拡張機能が必要とする言語サーバー用 JDK とアプリ実行用の Java 6 は独立している。拡張機能の初期化完了を待つ。開発起動時に Servlet API を target/tomcat に取り出す。
+1. VS Code の拡張機能で推奨の **Language Support for Java by Red Hat** と **Debugger for Java** をインストールする。拡張機能が必要とする言語サーバー用 JDK とアプリ実行用の Java 6 は独立している。拡張機能の初期化完了を待つ。開発起動時に Servlet API を target/jetty に取り出す。
 2. `src/yzr/Yzr.java` を開き、`protected void service` の直下にある最初の if 文の左余白をクリックする。赤い丸が付く。
-3. 「実行とデバッグ」で **YZR | Tomcat に接続** を選び F5。ブラウザーで /yzr を再読み込みすると、VS Code でその行に止まる。止めている間はブラウザーが待ち状態になる。
+3. 「実行とデバッグ」で **YZR | Jetty に接続** を選び F5。ブラウザーで /yzr を再読み込みすると、VS Code でその行に止まる。止めている間はブラウザーが待ち状態になる。
 4. 「変数」の req、res を展開する。F10 で次の行へ、F11 でメソッドの内部へ、F5 で再開する。Java 保存後にブレークポイントが無効になったら、再読み込み完了後にデバッガーを切断し、再接続する。
 5. `Screen.run` の `r.getRequestDispatcher` の行で止める。ウォッチに `page` と `html.toString()` を追加すると、JSP に渡す直前の表示内容を追える。セッション情報やトークンを共有しない。
 
@@ -55,7 +57,7 @@ docker compose logs --tail 40 -f yzr
 |5|main.jsp|body の埋め込み、共通の見出しとフッター|
 |6|style.css と screen.js|ブラウザーで適用される見た目と登録確認|
 
-更新時は Screen.change からコミット後にリダイレクトし、次の GET で表示する。JSP は Tomcat が生成した Java として動くため、この設定で直接ステップ実行する対象は .java ファイル。ブラウザー側の JavaScript は Chrome があれば別のデバッグ構成を選び、screen.js の submit ハンドラーで止められる。
+更新時は Screen.change からコミット後にリダイレクトし、次の GET で表示する。JSP は Jetty が生成した Java として動くため、この設定で直接ステップ実行する対象は .java ファイル。ブラウザー側の JavaScript は Chrome があれば別のデバッグ構成を選び、screen.js の submit ハンドラーで止められる。
 
 ## 5. 開発を終える
 

@@ -22,9 +22,9 @@ fi
 echo 'ユウザロックをビルドしています。初回はダウンロードに数分かかります。'
 docker compose up --build -d
 if [ "${YZR_DEV:-}" = 1 ]; then
-    mkdir -p target/tomcat
-    docker compose exec -T yzr cat /tom/lib/servlet-api.jar > target/tomcat/servlet-api.jar
-    echo "VS Code: YZR | Tomcat に接続 (127.0.0.1:5005)"
+    mkdir -p target/jetty
+    docker compose exec -T yzr cat /jetty/lib/servlet-api-2.5.jar > target/jetty/servlet-api.jar
+    echo "VS Code: YZR | Jetty に接続 (127.0.0.1:5005)"
 fi
 echo 'ログイン画面の準備中です…'
 n=0

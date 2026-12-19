@@ -3,7 +3,7 @@
   "configurations": [
     {
       "type": "java",
-      "name": "YZR | Tomcat に接続",
+      "name": "YZR | Jetty に接続",
       "request": "attach",
       "hostName": "127.0.0.1",
       "port": 5005,

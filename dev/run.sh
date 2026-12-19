@@ -3,17 +3,10 @@ set -eu
 umask 077
 cd "$(dirname "$0")/.."
 project=$PWD
-export CATALINA_HOME=/tom
-export CATALINA_BASE=$(mktemp -d /tmp/yzr-dev.XXXXXX)
-base=$CATALINA_BASE
-root=$base/webapps/ROOT
-mkdir -p "$root" "$base/logs" "$base/temp" "$base/work"
-cp -R /tom/conf "$base/"
-chmod -R u+rwX "$base/conf"
-sed -i 's/<Context>/<Context cachingAllowed="false" reloadable="true">/' "$base/conf/context.xml"
-sed -i 's/<Engine name=/<Engine backgroundProcessorDelay="2" name=/' "$base/conf/server.xml"
-sed -i '/<servlet-class>org.apache.jasper.servlet.JspServlet<\/servlet-class>/a\        <init-param><param-name>modificationTestInterval</param-name><param-value>0</param-value></init-param>' "$base/conf/web.xml"
-export CATALINA_OPTS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005"
+base=$(mktemp -d /tmp/yzr-dev.XXXXXX)
+root=$base/app
+mkdir -p "$root"
+export YZR_ROOT=$root YZR_RELOAD=$base/reload
 
 compile() {
     stage="$base/build"
@@ -21,7 +14,7 @@ compile() {
     mkdir "$stage"
     mkdir "$stage/classes"
     cp -R "$project/src" "$stage/src"
-    if /jdk/bin/javac -g -encoding UTF-8 -cp '/tom/lib/*' -d "$stage/classes" "$stage"/src/yzr/*.java; then
+    if /jdk/bin/javac -g -encoding UTF-8 -cp '/jetty/lib/*' -d "$stage/classes" "$stage"/src/yzr/*.java; then
         mkdir -p "$root/WEB-INF/classes"
         cp -R "$stage/classes/." "$root/WEB-INF/classes/"
         echo '[YZR] Java compilation OK'
@@ -50,12 +43,17 @@ watch_sources() {
     while sleep 1; do
         new_web=$(signature web)
         if [ "$new_web" != "$web_sig" ]; then
-            sync_web && web_sig=$new_web
+            if ! cmp -s web/WEB-INF/web.xml "$root/WEB-INF/web.xml"; then
+                sync_web && touch "$YZR_RELOAD"
+            else
+                sync_web
+            fi
+            web_sig=$new_web
         fi
         new_src=$(signature src)
         if [ "$new_src" != "$java_sig" ]; then
             java_sig=$new_src
-            compile || :
+            compile && touch "$YZR_RELOAD" || :
         fi
     done
 }

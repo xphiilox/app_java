@@ -2,6 +2,12 @@
 
 架空のテストマテリアル株式会社が2009年に導入した購買・在庫管理システム。Dynamics 365 と MDM への移行を想定した400人日規模の模擬プロジェクト用教材。実データの投入、外部公開、本番利用は禁止。
 
+## Jetty 版への更新
+
+既存の Mac 環境では `cd ~/dev/app_java && git pull --ff-only && ./YZR-Dev.command` で開発起動。通常利用は `./YZR.command`。Compose のプロジェクト名・DB ボリューム・URL は維持する。更新中はサービスが一時停止し、再ログインが必要になる。ボリュームを削除する必要はない。
+
+`server/JettyMain.java` が組み込み Jetty を起動し、`/app` をルートコンテキストとして公開する。Jetty 配布物に含まれる Jasper が JSP を処理する。Jetty 7 もサポート終了済み。教材の構成であり、実案件のサーバー製品は未確認。
+
 ## VS Code で開発する
 
 **YZR-Dev.command** を起動し、VS Code で app_java を開く。JSP・CSS・JavaScript の保存後はブラウザーを更新。Java はコンテナ内で再コンパイルされる。詳しくは [画面の変更とブレークポイントの練習](docs/development.md) を参照。
@@ -27,7 +33,7 @@ docker compose up --build -d
 docker compose logs -f yzr
 ```
 
-Server startup の表示後に Ctrl+C でログ表示を終了する。ブラウザーで http://127.0.0.1:8080/yzr を開く。初期 ID は admin。次のコマンドで環境ごとに自動生成された初期パスワードを確認する。出力は共有しない。
+Jetty 7.6.21.v20160908 started の表示後に Ctrl+C でログ表示を終了する。ブラウザーで http://127.0.0.1:8080/yzr を開く。初期 ID は admin。次のコマンドで環境ごとに自動生成された初期パスワードを確認する。出力は共有しない。
 
 ```sh
 docker compose exec -T yzr cat /data/initial
@@ -53,7 +59,7 @@ docker compose exec -T yzr cat /data/initial
 
 ## 実行環境と隔離
 
-Zulu OpenJDK 6u119、Servlet 2.5、JSP 2.1、Tomcat 6.0.53、MySQL 5.1.73、Connector/J 5.1.49 を使用。配布物 URL と SHA-256 は Dockerfile 内に固定。Debian bookworm-slim を土台にしており、旧製品の公式コンテナイメージは不要。Apple Silicon は Docker Desktop の linux/amd64 エミュレーションを有効にする。実機未検証で、起動が遅くなる可能性がある。
+Zulu OpenJDK 6u119、Servlet 2.5、JSP 2.1、Jetty 7.6.21.v20160908、MySQL 5.1.73、Connector/J 5.1.49 を使用。配布物 URL と SHA-256 は Dockerfile 内に固定。Debian bookworm-slim を土台にしており、旧製品の公式コンテナイメージは不要。Apple Silicon は Docker Desktop の linux/amd64 エミュレーションを有効にする。実機未検証で、起動が遅くなる可能性がある。
 
 サポート終了製品を含むため、信頼できる単独利用の隔離端末でのみ使用する。ビルド後は外部通信不要。Compose はホストの 127.0.0.1 のみでポートを公開し、DB はコンテナ内の 127.0.0.1 に限定する。外向き通信自体は遮断していない。トンネル、ポート転送、共有ネットワークへの接続は行わない。HTTP 平文で、初期パスワードと DB 接続用秘密値は Docker ボリューム内にある。Docker 操作権限のある利用者は読み取れる。他サービスのパスワードは使わない。
 

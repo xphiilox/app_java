@@ -1,6 +1,8 @@
 # 実行結果
 
-Linux x86_64、Docker Engine 29.9.2、Compose 2.40.3、rootless、vfs。Docker Compose ビルド・起動成功。新規ボリュームでデータ生成後、同じボリュームでコンテナを再作成し、次の結果を得た。
+Linux x86_64、Java 6、Jetty 7.6.21.v20160908、MySQL 5.1.73。通常・開発の両構成で以下の結果を確認した。
+
+ディスク容量に合わせ、検証用 Docker コンテナに JDK、MySQL、Jetty の公式配布物から展開したライブラリとコンパイル済みのアプリをマウントした。通常は start.sh、開発は dev/run.sh を起動し、それぞれ空の一時 DB に初期データを生成した。テストはコンテナの指定とホスト側ポート（18080）のみ変更した。Dockerfile は docker build --check、両 Compose 構成は config -q で確認。配布 Dockerfile のフルビルドおよび既存 DB からの切替は未検証。
 
 ## tests/counts.sh（JDBC 実測）と tests/test.py（HTTP 結合テスト）
 
@@ -22,11 +24,9 @@ PASS deferred sharing, audit, permissions and logout
 
 Apple Silicon 実機、ブラウザーの表示・JavaScript 操作、全マスターの全入力パターン、同時負荷、長期運用、セキュリティ監査は未検証。HTTP テストはブラウザーの確認ダイアログを経由しない。
 
-## VS Code 開発モードの検証
+## Jetty の画面と開発モード
 
-既存コンテナにテスト用のソースコピーと別の Tomcat を用意し、開発用 run.sh の起動末尾をテスト用に変更。既存 DB を再起動せず、HTTP ポートはコンテナ内部の 18080 を使用した。Compose 設定は config で検証。
-
-- main.jsp の変更は約1秒、Yzr.java は約4秒で HTTP 応答に反映（今回の計測例）。CSS・JavaScript の変更も取得できた。
-- Java のコンパイル失敗時に旧クラスで応答し、修正後に再読み込みできた。
-- JDK 6 の jdb から JDWP に接続し、Yzr.service の218行目で停止、引数・スタックを確認後に再開した。
-- クラウド側のディスク容量制限により、新イメージを使った Compose の再作成は未検証。Mac のファイル共有、VS Code の Java 拡張での接続、Chrome でのステップ実行も未検証。
+- /、/yzr、/style.css、/screen.js が HTTP 200。/WEB-INF/main.jsp への直接アクセスは HTTP 404。
+- main.jsp のフッター変更と Yzr.java の見出し変更が再ビルドせず HTTP 応答に反映された。
+- JDK 6 の jdb で JDWP に接続し、Yzr.service の218行目で停止。引数の型が org.eclipse.jetty.server.Request と org.eclipse.jetty.server.Response であることを確認し再開。
+- Mac のファイル共有、VS Code の拡張による接続は未検証。

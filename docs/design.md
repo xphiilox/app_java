@@ -6,7 +6,7 @@
 flowchart LR
  B[ローカルブラウザー] -->|127.0.0.1:8080| W
  subgraph Docker / linux amd64
- W[Tomcat 6.0.53 / Java 6] --> Y[Servlet 2.5 Yzr]
+ W[Jetty 7.6.21.v20160908 / Java 6] --> Y[Servlet 2.5 Yzr]
  Y --> J[JSP 2.1 / HTML]
  Y -->|JDBC| D[(MySQL 5.1.73)]
  S[Seed.java] -->|初回のみ投入| D
@@ -15,7 +15,7 @@ flowchart LR
  M[担当者] <-->|CSV 手作業| B
 ```
 
-単一プロセス構成のアプリと別プロセスの DB を同じコンテナに収容。起動順は start.sh → MySQL → Seed → Tomcat。Servlet が認可、画面生成、入力検証、SQL、トランザクションを兼務する。画面項目と処理は配列の添字に依存し、変更の影響を追いにくい。刷新演習ではこれらの依存関係も調査対象とする。
+単一プロセス構成のアプリと別プロセスの DB を同じコンテナに収容。起動順は start.sh → MySQL → Seed → Jetty。Servlet が認可、画面生成、入力検証、SQL、トランザクションを兼務する。画面項目と処理は配列の添字に依存し、変更の影響を追いにくい。刷新演習ではこれらの依存関係も調査対象とする。
 
 ## 業務フロー図
 
